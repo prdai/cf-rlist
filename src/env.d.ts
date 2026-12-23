@@ -1,8 +1,10 @@
 /// <reference types="astro/client" />
 
-interface Env {
-  ADMIN_PASSWORD: string;
-  SESSION_SECRET: string;
+declare namespace Cloudflare {
+  interface Env {
+    ADMIN_PASSWORD: string;
+    SESSION_SECRET: string;
+  }
 }
 
 declare namespace App {
