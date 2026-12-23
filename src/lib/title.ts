@@ -1,9 +1,3 @@
-export function normalizeUrl(raw: string): URL {
-  const trimmed = raw.trim();
-  const withScheme = /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
-  return new URL(withScheme);
-}
-
 export async function resolveTitle(url: URL): Promise<string> {
   const fallback = `${url.host}${url.pathname === "/" ? "" : url.pathname}`;
   const page = await fetchPage(url);

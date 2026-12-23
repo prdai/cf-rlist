@@ -4,6 +4,11 @@ import AddForm from "../components/AddForm.astro";
 import ItemRow from "../components/ItemRow.astro";
 import { listItems } from "../lib/store";
 
+const ERROR_MESSAGES: Record<string, string> = {
+  "invalid-url": "that doesn't look like a valid URL",
+  "duplicate-url": "that link is already on the list",
+};
+
 const items = await listItems();
 const todo = items.filter((item) => item.status === "todo");
 const done = items.filter((item) => item.status === "done");
@@ -27,7 +32,7 @@ const error = Astro.url.searchParams.get("error");
     }
   </header>
 
-  {error && <p class="error">{error === "invalid-url" ? "that doesn't look like a valid URL" : "could not add that link"}</p>}
+  {error && <p class="error">{ERROR_MESSAGES[error] ?? "could not add that link"}</p>}
 
   {authed && <AddForm />}
 
